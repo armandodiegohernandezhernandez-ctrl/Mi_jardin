@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jardín Nocturno Mágico con Luna Llena y 8 Flores 🌸🌕✨</title>
+    <style>
+        :root {
+            /* Tonos Rosas Fuertes para las Flores */
+            --rosa-principal: #ff1493;   
+            --rosa-brillante: #ff69b4;   
+            --rosa-oscuro: #c71585;      
+            --blanco-luz: #fff0f5;       
+
+            /* Colores de la Vegetación */
+            --verde-azul-profundo: #051418;
+            --verde-azul-oscuro: #0a2f35; 
+            --verde-azul-medio: #145053;  
+            --verde-azul-vivo: #1e7068;   
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            background: radial-gradient(circle at center, #06161c 0%, #02070a 100%);
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        /* --- Texto Superior --- */
+        .texto-superior {
+            position: absolute;
+            top: 6%;
+            left: 50%;
+            transform: translateX(-50%);
+            color: #fff;
+            font-size: 1.6rem;
+            font-weight: bold;
+            letter-spacing: 5px;
+            text-shadow: 0 0 10px rgba(255, 20, 147, 0.6);
+            z-index: 30;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        /* --- Cielo y Elementos Cósmicos --- */
+        .cielo-efectos {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        /* --- NUEVA LUNA LLENA --- */
+        .luna-llena {
+            position: absolute;
+            top: 5%;
+            right: 8%;
+            width: 90px;
+            height: 90px;
+            background: radial-gradient(circle at 30% 30%, #ffffff 0%, #fff5cc 40%, #ffebb3 100%);
+            border-radius: 50%;
+            /* Resplandor suave de la luna */
+            box-shadow: 0 0 20px rgba(255, 245, 204, 0.5), 0 0 40px rgba(255, 245, 204, 0.2);
+            z-index: 2;
+            opacity: 0.92;
+        }
+
+        .micro-estrella {
+            position: absolute;
+            background-color: rgba(255, 255, 255, 0.3);
+            width: var(--size);
+            height: var(--size);
+            border-radius: 50%;
+            top: var(--top);
+            left: var(--left);
+        }
+
+        /* --- SISTEMA DE ESTRELLA FUGACES --- */
+        .estrella-fugaz {
+            position: absolute;
+            top: var(--top-f);
+            left: var(--left-f);
+            width: 60px;
+            height: 2px;
+            background: linear-gradient(to right, rgba(255,255,255,1), rgba(255,255,255,0));
+            transform: rotate(-35deg);
+            opacity: 0;
+            animation: pasarFugaz 6s linear infinite;
+            animation-delay: var(--delay-f);
+        }
+
+        /* --- LUCIÉRNAGAS FLOTANTES --- */
+        .luciernaga {
+            position: absolute;
+            width: 5px;
+            height: 5px;
+            background-color: #ffeb3b;
+            border-radius: 50%;
+            box-shadow: 0 0 10px #ffeb3b, 0 0 20px #ff9800;
+            opacity: 0;
+            animation: luciernagaFlotante var(--t) ease-in-out infinite alternate;
+        }
+
+        /* --- Contenedor de la Composición --- */
+        .escena-floral {
+            position: relative;
+            width: 500px;
+            height: 750px;
+            display: flex;
+            justify-content: center;
+            align-items: flex-end;
+            z-index: 10;
+        }
+
+        /* --- Ramas Principales con Animación de Movimiento --- */
+        .rama-principal {
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            width: 6px;
+            height: var(--h);
+            background: linear-gradient(to top, var(--verde-azul-oscuro), var(--verde-azul-vivo));
+            border-radius: 6px;
+            transform-origin: bottom center;
+            animation: vaivenFlor var(--duracion) ease-in-out infinite alternate;
+            animation-delay: var(--retraso);
+        }
+
+        /* Hojas de las ramas */
+        .hoja-rama {
+            position: absolute;
+            width: 25px;
+            height: 55px;
+            background: linear-gradient(135deg, var(--verde-azul-vivo), var(--verde-azul-oscuro));
+            bottom: var(--pos-y);
+            transform-origin: bottom center;
+            z-index: 10;
+            box-shadow: inset 2px -2px 6px rgba(0,0,0,0.4);
+        }
+        .hoja-rama.izq { left: -22px; border-radius: 100% 0% 100% 0%; transform: rotate(-35deg); }
+        .hoja-rama.der { right: -22px; border-radius: 0% 100% 0% 100%; transform: rotate(35deg); }
+
+        /* --- Flores Estilo Imagen Minimalista --- */
+        .contenedor-flor {
+            position: absolute;
+            top: -30px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 120px;
+            height: 120px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .resplandor-flor {
+            position: absolute;
+            width: 100px;
+            height: 100px;
+            background: radial-gradient(circle, rgba(255, 20, 147, 0.45) 0%, rgba(255, 20, 147, 0) 70%);
+            border-radius: 50%;
+            z-index: 1;
+            filter: blur(4px);
+        }
+
+        .estructura-petalos {
+            position: relative;
+            width: 100px;
+            height: 100px;
+            z-index: 5;
+        }
+
+        .petalo-rosa {
+            position: absolute;
+            width: 32px;
+            height: 50px;
+            background: linear-gradient(to top, var(--rosa-oscuro), var(--rosa-principal));
+            border-radius: 50% 50% 40% 40%;
+            transform-origin: bottom center;
+            bottom: 50px;
+            left: 34px;
+            transform: rotate(var(--deg-petalo));
+        }
+
+        .centro-iluminado {
+            position: absolute;
+            width: 48px;
+            height: 20px;
+            background: linear-gradient(to bottom, var(--blanco-luz), var(--rosa-brillante));
+            border-radius: 50%;
+            bottom: 45px;
+            left: 26px;
+            z-index: 10;
+            box-shadow: 0 4px 10px rgba(255, 105, 180, 0.6);
+        }
+
+        /* --- Vegetación de Fondo y Frente --- */
+        .capa-follaje {
+            position: absolute;
+            width: 100%;
+            height: 250px;
+            bottom: -20px;
+            left: 0;
+            pointer-events: none;
+        }
+
+        .hoja-follaje-extra {
+            position: absolute;
+            background: linear-gradient(135deg, var(--verde-azul-medio), var(--verde-azul-profundo));
+            border-radius: 100% 0% 100% 0%;
+            transform-origin: bottom center;
+            box-shadow: inset 3px -3px 8px rgba(0,0,0,0.5);
+        }
+
+        .hierba-larga {
+            position: absolute;
+            bottom: -10px;
+            background: linear-gradient(to top, var(--verde-azul-profundo), var(--verde-azul-medio), var(--verde-azul-vivo));
+            border-radius: 100% 0% 0% 0%;
+            transform-origin: bottom left;
+        }
+
+        /* --- ANIMACIONES --- */
+        @keyframes vaivenFlor {
+            0% { transform: translateX(-50%) rotate(calc(var(--rot) - 2.5deg)); }
+            100% { transform: translateX(-50%) rotate(calc(var(--rot) + 2.5deg)); }
+        }
+
+        @keyframes luciernagaFlotante {
+            0% { opacity: 0; transform: translate(0, 0) scale(0.8); }
+            30% { opacity: 0.8; }
+            70% { opacity: 0.9; transform: translate(var(--mx), var(--my)) scale(1.1); }
+            100% { opacity: 0; transform: translate(calc(var(--mx) * 1.3), calc(var(--my) * -1.2)) scale(0.6); }
+        }
+
+        @keyframes pasarFugaz {
+            0% { transform: rotate(-35deg) translateX(0); width: 0px; opacity: 0; }
+            6% { width: 70px; opacity: 1; }
+            12% { transform: rotate(-35deg) translateX(-280px); width: 0px; opacity: 0; }
+            100% { transform: rotate(-35deg) translateX(-280px); width: 0px; opacity: 0; }
+        }
+
+        @media (max-width: 600px) {
+            .escena-floral { transform: scale(0.65); transform-origin: bottom center; }
+            .texto-superior { font-size: 1.3rem; }
+            .luna-llena { width: 70px; height: 70px; right: 5%; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="texto-superior">
+        PARA TI <span style="color: #ff1493;">❤️</span>
+    </div>
+
+    <div id="cielo" class="cielo-efectos">
+        <!-- Elemento de la Luna Llena en la Esquina -->
+        <div class="luna-llena"></div>
+
+        <div class="estrella-fugaz" style="--top-f: 15%; --left-f: 75%; --delay-f: 0s;"></div>
+        <div class="estrella-fugaz" style="--top-f: 28%; --left-f: 85%; --delay-f: 2.2s;"></div>
+        <div class="estrella-fugaz" style="--top-f: 8%; --left-f: 60%; --delay-f: 4.5s;"></div>
+    </div>
+
+    <div class="escena-floral">
+        
+        <div id="cesped-atras" class="capa-follaje" style="z-index: 2;"></div>
+
+        <!-- ================= LAS 8 FLORES DISTRIBUIDAS ================= -->
+        
+        <!-- Flor 1: Izquierda Extrema Baja -->
+        <div class="rama-principal" style="--h: 340px; --rot: -36deg; --duracion: 3.8s; --retraso: -0.5s; z-index: 4;">
+            <div class="hoja-rama der" style="--pos-y: 100px;"></div>
+            <div class="hoja-rama izq" style="--pos-y: 180px;"></div>
+            <div class="contenedor-flor">
+                <div class="resplandor-flor"></div>
+                <div class="estructura-petalos">
+                    <div class="petalo-rosa" style="--deg-petalo: -45deg;"></div>
+                    <div class="petalo-rosa" style="--deg-petalo: 0deg;"></div>
+                    <div class="petalo-rosa" style="--deg-petalo: 45deg;"></div>
+                    <div class="centro-iluminado"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Flor 2: Izquierda Media Externa (Nueva) -->
+        <div class="rama-principal" style="--h: 410px; --rot: -25deg; --duracion: 4.0s; --retraso: -1.8s; z-index: 5;">
+            <div class="hoja-rama izq" style="--pos-y: 110px;"></div>
+            <div class="hoja-rama der" style="--pos-y: 210px;"></div>
+            <div class="contenedor-flor">
+                <div class="resplandor-flor"></div>
+                <div class="estructura-petalos">
+                    <div class="petalo-rosa" style="--deg-petalo: -45deg;"></div>
+                    <div class="petalo-rosa" style="--deg-petalo: 0deg;"></div>
+                    <div class="petalo-rosa" style="--deg-petalo: 45deg;"></div>
+                    <div class="centro-iluminado"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Flor 3: Izquierda Media Interna -->
+        <div class="rama-principal" style="--h: 460px; --rot: -14deg; --duracion: 4.3s; --retraso: 0s; z-index: 6;">
+            <div class="hoja-rama izq" style="--pos-y: 130px;"></div>
+            <div class="hoja-rama der" style="--pos-y: 220px;"></div>
+            <div class="hoja-rama izq" style="--pos-y: 300px;"></div>
+            <div class="contenedor-flor">
+                <div class="resplandor-flor"></div>
+                <div class="estructura-petalos">
+                    <div class="petalo-rosa" style="--deg-petalo: -45deg;"></div>
+                    <div class="petalo-rosa" style="--deg-petalo: 0deg;"></div>
+                    <div class="petalo-rosa" style="--deg-petalo: 45deg;"></div>
+                    <div class="centro-iluminado"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Flor 4: Centro-Izquierda Baja -->
+        <div class="rama-principal" style="--h: 380px; --rot: -5deg; --duracion: 4.5s; --retraso: -2.5s; z-index: 7;">
+            <div class="hoja-rama der" style="--pos-y: 120px;"></div>
+            <div class="hoja-rama izq" style="--pos-y: 200px;"></div>
+            <div class="contenedor-flor">
+                <div class="resplandor-flor"></div>
+                <div class="estructura-petalos">
+                    <div class="petalo-rosa" style="--deg-petalo: -45deg;"></div>
+                    <div class="petalo-rosa" style="--deg-petalo: 0deg;"></div>
+                    <div class="petalo-rosa" style="--deg-petalo: 45deg;"></div>
+                    <div class="centro-iluminado"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Flor 5: Eje Central Más Alta -->
+        <div class="rama-principal" style="--h: 510px; --rot: 4deg; --duracion: 4.9s; --retraso: -1.2s; z-index: 8;">
+            <div class="hoja-rama der" style="--pos-y: 150px;"></div>
+            <div class="hoja-rama izq" style="--pos-y: 250px;"></div>
+            <div class="hoja-rama der" style="--pos-y: 340px;"></div>
+            <div class="contenedor-flor">
+                <div class="resplandor-flor"></div>
+                <div class="estructura-petalos">
+                    <div class="petalo-rosa" style="--deg-petalo: -45deg;"></div>
+                    <div class="petalo-rosa" style="--deg-petalo: 0deg;"></div>
+                    <div class="petalo-rosa" style="--deg-petalo: 45deg;"></div>
+                    <div class="centro-iluminado"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Flor 6: Derecha Media Interna (Nueva) -->
+        <div class="rama-principal" style="--h: 440px; --rot: 13deg; --duracion: 4.1s; --retraso: -2.9s; z-index: 6;">
+            <div class="hoja-rama izq" style="--pos-y: 140px;"></div>
+            <div class="hoja-rama der" style="--pos-y: 230px;"></div>
+            <div class="contenedor-flor">
+                <div class="resplandor-flor"></div>
+                <div class="estructura-petalos">
+                    <div class="petalo-rosa" style="--deg-petalo: -45deg;"></div>
+                    <div class="petalo-rosa" style="--deg-petalo: 0deg;"></div>
+                    <div class="petalo-rosa" style="--deg-petalo: 45deg;"></div>
+                    <div class="centro-iluminado"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Flor 7: Derecha Media Externa -->
+        <div class="rama-principal" style="--h: 420px; --rot: 24deg; --duracion: 4.4s; --retraso: -0.7s; z-index: 5;">
+            <div class="hoja-rama der" style="--pos-y: 110px;"></div>
+            <div class="hoja-rama izq" style="--pos-y: 190px;"></div>
+            <div class="hoja-rama der" style="--pos-y: 260px;"></div>
+            <div class="contenedor-flor">
+                <div class="resplandor-flor"></div>
+                <div class="estructura-petalos">
+                    <div class="petalo-rosa" style="--deg-petalo: -45deg;"></div>
+                    <div class="petalo-rosa" style="--deg-petalo: 0deg;"></div>
+                    <div class="petalo-rosa" style="--deg-petalo: 45deg;"></div>
+                    <div class="centro-iluminado"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Flor 8: Derecha Extrema Baja -->
+        <div class="rama-principal" style="--h: 350px; --rot: 35deg; --duracion: 3.7s; --retraso: -1.5s; z-index: 4;">
+            <div class="hoja-rama izq" style="--pos-y: 120px;"></div>
+            <div class="hoja-rama der" style="--pos-y: 200px;"></div>
+            <div class="contenedor-flor">
+                <div class="resplandor-flor"></div>
+                <div class="estructura-petalos">
+                    <div class="petalo-rosa" style="--deg-petalo: -45deg;"></div>
+                    <div class="petalo-rosa" style="--deg-petalo: 0deg;"></div>
+                    <div class="petalo-rosa" style="--deg-petalo: 45deg;"></div>
+                    <div class="centro-iluminado"></div>
+                </div>
+            </div>
+        </div>
+
+        <div id="arbusto-frente" class="capa-follaje" style="z-index: 12;"></div>
+        <div id="cesped-frente" class="capa-follaje" style="z-index: 15;"></div>
+
+    </div>
+
+    <script>
+        const cielo = document.getElementById('cielo');
+
+        // 1. Estrellas fijas de fondo
+        for (let i = 0; i < 50; i++) {
+            const estrella = document.createElement('div');
+            estrella.className = 'micro-estrella';
+            estrella.style.setProperty('--top', `${Math.random() * 60}%`);
+            estrella.style.setProperty('--left', `${Math.random() * 100}%`);
+            estrella.style.setProperty('--size', `${Math.random() * 2 + 1}px`);
+            cielo.appendChild(estrella);
+        }
+
+        // 2. Luciérnagas Dinámicas
+        for (let i = 0; i < 22; i++) {
+            const luci = document.createElement('div');
+            luci.className = 'luciernaga';
+            luci.style.top = `${Math.random() * 70 + 15}%`;
+            luci.style.left = `${Math.random() * 80 + 10}%`;
+            
+            let movX = (Math.random() * 80 - 40) + "px";
+            let movY = (Math.random() * -70 - 20) + "px"; 
+            let tiempo = (Math.random() * 4 + 4) + "s";
+            let retraso = (Math.random() * 5) + "s";
+
+            luci.style.setProperty('--mx', movX);
+            luci.style.setProperty('--my', movY);
+            luci.style.setProperty('--t', tiempo);
+            luci.style.animationDelay = retraso;
+
+            cielo.appendChild(luci);
+        }
+
+        // 3. Vegetación del arbusto base
+        const arbustoContainer = document.getElementById('arbusto-frente');
+        for (let i = 0; i < 35; i++) {
+            const hoja = document.createElement('div');
+            hoja.className = 'hoja-follaje-extra';
+            let ancho = Math.random() * 20 + 30;
+            let alto = Math.random() * 35 + 60;
+            let left = Math.random() * 260 + 120;
+            let bottom = Math.random() * 60 - 20;
+            let rotacion = Math.random() * 160 - 80;
+
+            hoja.style.width = `${ancho}px`;
+            hoja.style.height = `${alto}px`;
+            hoja.style.left = `${left}px`;
+            hoja.style.bottom = `${bottom}px`;
+            hoja.style.transform = `rotate(${rotacion}deg)`;
+            
+            if (Math.random() > 0.6) hoja.style.filter = "brightness(1.35)";
+            arbustoContainer.appendChild(hoja);
+        }
+
+        // 4. Césped alto lateral
+        const cespedAtras = document.getElementById('cesped-atras');
+        const cespedFrente = document.getElementById('cesped-frente');
+        for (let i = 0; i < 14; i++) {
+            const briznaIzq = document.createElement('div');
+            briznaIzq.className = 'hierba-larga';
+            briznaIzq.style.width = `${Math.random() * 20 + 15}px`;
+            briznaIzq.style.height = `${Math.random() * 120 + 160}px`;
+            briznaIzq.style.left = `${Math.random() * 100 - 40}px`;
+            briznaIzq.style.transform = `rotate(${Math.random() * -20 - 10}deg)`;
+            
+            const briznaDer = document.createElement('div');
+            briznaDer.className = 'hierba-larga';
+            briznaDer.style.width = `${Math.random() * 20 + 15}px`;
+            briznaDer.style.height = `${Math.random() * 120 + 160}px`;
+            briznaDer.style.right = `${Math.random() * 100 - 40}px`;
+            briznaDer.style.transform = `scaleX(-1) rotate(${Math.random() * -20 - 10}deg)`;
+
+            if (i % 2 === 0) {
+                cespedAtras.appendChild(briznaIzq);
+                cespedAtras.appendChild(briznaDer);
+            } else {
+                cespedFrente.appendChild(briznaIzq);
+                cespedFrente.appendChild(briznaDer);
+            }
+        }
+    </script>
+</body>
+</html>
